@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título de la página -->
+    <title>Nuevo Restaurante</title>
+    
+    <!-- Enlace al archivo CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Estilos específicos para el formulario -->
+    <style>
+        /* Contenedor principal del formulario */
+        .form-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 50px 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0d9ff;
+        }
+
+        /* Título principal */
+        .form-container h1 {
+            text-align: center;
+            font-size: 2.6rem;
+            background: linear-gradient(90deg, #7c3aed, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Cada grupo de campo del formulario */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        /* Etiquetas de los campos */
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4f46e5;
+            font-size: 1.1rem;
+        }
+
+        /* Campos de entrada de texto */
+        input[type="text"] {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #c4d0ff;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        /* Efecto cuando el usuario selecciona un campo */
+        input[type="text"]:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2);
+            outline: none;
+        }
+
+        /* Botón principal de guardar */
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #a78bfa, #f472b6);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(167, 139, 250, 0.3);
+        }
+
+        /* Botón para volver a la lista */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <!-- Enlace para regresar a la página principal -->
+        <a href="/" class="back-btn">← Volver a la lista</a>
+        
+        <!-- Título de la página -->
+        <h1>Nuevo Restaurante</h1>
+        
+        <!-- Descripción breve -->
+        <p style="text-align: center; color: #64748b; margin-bottom: 30px;">
+            Completa los datos del restaurante
+        </p>
+
+        <!-- Formulario para crear nuevo restaurante -->
+        <form method="POST">
+            
+            <div class="form-group">
+                <label>Nombre del Restaurante</label>
+                <input type="text" name="name" placeholder="Ej: La Trattoria" required>
+            </div>
+
+            <div class="form-group">
+                <label>Distrito</label>
+                <input type="text" name="borough" placeholder="Ej: Manhattan, Brooklyn, Queens" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Cocina</label>
+                <input type="text" name="cuisine" placeholder="Ej: Italiana, Mexicana, Japonesa, Árabe" required>
+            </div>
+
+            <div class="form-group">
+                <label>URL de la Imagen (opcional)</label>
+                <input type="text" name="image" placeholder="https://ejemplo.com/imagen.jpg">
+            </div>
+
+            <div class="form-group">
+                <label>Código Postal</label>
+                <input type="text" name="zipcode" placeholder="Ej: 10001" required>
+            </div>
+
+            <!-- Botón de envío del formulario -->
+            <button type="submit">Guardar Restaurante</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

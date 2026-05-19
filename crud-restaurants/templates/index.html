@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título de la página -->
+    <title>Restaurantes | Gestión Premium</title>
+    
+    <!-- Enlace al archivo CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Título principal -->
+        <h1>Restaurantes</h1>
+
+        <!-- Formulario de búsqueda -->
+        <form method="GET" class="search-form">
+            <input type="text" 
+                   name="borough" 
+                   placeholder="Buscar por distrito" 
+                   value="{{ request.args.get('borough', '') }}">
+
+            <input type="text" 
+                   name="cuisine" 
+                   placeholder="Buscar por tipo de cocina" 
+                   value="{{ request.args.get('cuisine', '') }}">
+            
+            <button type="submit">Buscar</button>
+        </form>
+
+        <!-- Botón para agregar nuevo restaurante -->
+        <a href="/create" class="add-btn">+ Nuevo Restaurante</a>
+
+        <!-- Grid de tarjetas de restaurantes -->
+        <div class="restaurants-grid">
+            
+            {% for r in restaurants %}
+            <div class="restaurant-card">
+                
+                <!-- ====================== IMAGEN DEL RESTAURANTE ====================== -->
+                <!-- Lista de imágenes predeterminadas (rotan automáticamente) -->
+                {% set image_list = [
+                    'https://picsum.photos/id/292/600/400',
+                    'https://picsum.photos/id/431/600/400',
+                    'https://picsum.photos/id/488/600/400',
+                    'https://picsum.photos/id/670/600/400',
+                    'https://picsum.photos/id/870/600/400',
+                    'https://picsum.photos/id/1060/600/400',
+                    'https://picsum.photos/id/1080/600/400',
+                    'https://picsum.photos/id/133/600/400',
+                    'https://picsum.photos/id/201/600/400',
+                    'https://picsum.photos/id/251/600/400'
+                ] %}
+                
+                <!-- Muestra imagen guardada o una predeterminada según el índice -->
+                <img src="{{ r.image or image_list[(loop.index - 1) % image_list|length] }}" 
+                     alt="{{ r.name }}" 
+                     class="restaurant-image"
+                     onerror="this.src='https://picsum.photos/id/292/600/400'">
+
+                <!-- ====================== INFORMACIÓN DEL RESTAURANTE ====================== -->
+                <div class="restaurant-info">
+                    <h3>{{ r.name }}</h3>
+                    <p><strong>Distrito:</strong> {{ r.borough or '—' }}</p>
+                    <p><strong>Cocina:</strong> {{ r.cuisine or '—' }}</p>
+                    <p><strong>CP:</strong> {{ r.address.zipcode if r.address and r.address.zipcode else '—' }}</p>
+                    
+                    <!-- Botones de acción (Editar y Eliminar) -->
+                    <div class="actions">
+                        <a href="/edit/{{ r._id }}" class="action-btn edit-btn">Editar</a>
+                        <a href="/delete/{{ r._id }}" 
+                           class="action-btn delete-btn"
+                           onclick="return confirm('¿Eliminar este restaurante?')">
+                           Eliminar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Mensaje cuando no hay resultados -->
+        {% if not restaurants %}
+            <p style="text-align: center; color: #94a3b8; margin-top: 50px; font-size: 1.2rem;">
+                No se encontraron restaurantes.
+            </p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
